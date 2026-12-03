@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Grove — grow words, cross words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <h1>WORD <span class="leaf">GROVE</span></h1>
+      <p class="tagline">Grow a crossword garden, one word at a time.</p>
+    </div>
+    <div class="hud">
+      <div class="hud-box"><span class="num" id="hud-round">Round 1 / 10</span><span class="lbl">Round</span></div>
+      <div class="hud-box"><span class="num" id="hud-score">0</span><span class="lbl">Score</span></div>
+      <div class="hud-box"><span class="num" id="hud-words">0</span><span class="lbl">Words</span></div>
+      <div class="hud-box"><span class="num" id="hud-longest">—</span><span class="lbl">Longest word</span></div>
+    </div>
+  </header>
+  <main>
+    <section class="board-wrap">
+      <p class="board-label">Click a plot cell, then type your word. The <b>gold cell</b> is where the first word takes root.</p>
+      <div id="board" role="grid" aria-label="Garden plot"></div>
+    </section>
+    <aside>
+      <div class="panel">
+        <h2>Your tiles — round rack</h2>
+        <div id="rack"></div>
+        <p class="rack-hint">7 fresh tiles every round. Click a tile or type its letter.</p>
+      </div>
+      <div class="panel controls">
+        <button class="action secondary" id="dir-btn" type="button">Direction: Across →</button>
+        <button class="action" id="plant-btn" type="button">Plant word ⏎</button>
+        <button class="action secondary" id="clear-btn" type="button">Clear</button>
+        <button class="action warn" id="pass-btn" type="button">Pass round</button>
+      </div>
+      <div class="message info" id="message" role="status">Plant your first word through the middle of the plot.</div>
+      <div class="panel">
+        <h2>Garden log</h2>
+        <ul id="log"></ul>
+      </div>
+      <div class="panel">
+        <h2>How scoring grows</h2>
+        <ul class="legend">
+          <li><b>Letter points</b> — rare letters pay more (Q/Z 10, J/X 8).</li>
+          <li><b>+8 per crossing</b> — every letter shared with a growing word.</li>
+          <li><b>+2 per letter</b> past 4 letters. <b>+5</b> for the first word.</li>
+          <li>Cross-words you complete across your word pay their letters too.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="overlay" id="title-screen">
+  <div class="card">
+    <h2>WORD GROVE</h2>
+    <p class="sub">A crossword garden you grow yourself — 10 rounds, 7 tiles a round.</p>
+    <h3>How to play</h3>
+    <ol>
+      <li><b>Plant a word.</b> Click a plot cell, then type a word with your keyboard or by clicking tiles. Press <b>Enter</b> (or Plant word) to grow it.</li>
+      <li><b>The first word must cross the gold middle cell.</b> After that, every new word <b>must share a letter</b> with a word already growing.</li>
+      <li><b>Words touch only by crossing — never end-to-end.</b> Any word your placement also completes across it must be a real word too.</li>
+      <li><b>One word per round.</b> After planting (or passing), you get 7 fresh tiles. Ten rounds, then the harvest.</li>
+    </ol>
+    <h3>Controls</h3>
+    <p class="keys"><b>Click</b> set start cell · <b>A–Z</b> type letters · <b>Enter</b> plant · <b>Backspace</b> undo a letter · <b>Tab</b> flip across / down · <b>Esc</b> clear</p>
+    <div class="twist"><b>The twist — crossings are the crop.</b> Letter points are small; the big harvest is <b>+8 for every crossing</b>. The clever play is not the longest word you can spell, but the word that threads through the most words already growing — each crossing blooms extra words across it and pays again.</div>
+    <button class="big-btn" id="start-btn" type="button">Start planting</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="end-screen">
+  <div class="card">
+    <h2>Harvest time!</h2>
+    <p class="sub">Ten rounds done — here is the garden you grew.</p>
+    <div class="stats" id="end-stats"></div>
+    <div class="end-flex">
+      <div class="end-board-col">
+        <div id="end-board" aria-label="Final garden"></div>
+        <p class="end-legend">Gold letters = your longest word.</p>
+      </div>
+      <p class="end-words" id="end-words"></p>
+    </div>
+    <button class="big-btn" id="again-btn" type="button">Grow a new garden</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
